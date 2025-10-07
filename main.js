@@ -25,7 +25,7 @@ serverGET()
 
 function postMessages(user, text) {
 
-    fetch("http://localhost:3000/messages", {
+    fetch("https://serverchat-df6p.onrender.com/messages", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ user: user, text: text })
