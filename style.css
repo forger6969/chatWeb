@@ -11,7 +11,6 @@
 
 body {
     background-color: rgb(210, 207, 207);
-    overflow: hidden;
 }
 
 .chat {
@@ -21,14 +20,12 @@ body {
     background-color: white;
     left: 500px;
     top: 50px;
-    overflow: scroll;
+    overflow-y: scroll;
     padding: 50px 10px;
     transition: 300ms all ease;
 }
 
-.chat::-webkit-scrollbar {
-    display: none;
-}
+
 
 .chats {
     width: 300px;
@@ -115,7 +112,7 @@ body {
     flex-direction: column;
 }
 
-.username{
+.username {
     font-size: 12px;
 }
 

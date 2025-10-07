@@ -40,11 +40,49 @@ let sendBtn = document.querySelector(`.sendBtn`)
 
 sendBtn.addEventListener(`click`, async () => {
 
-    let userValue = userInput.value
-    let messageValue = messageInput.value
-    userInput.value = ''
-    messageInput.value = ''
 
-    postMessages(userValue, messageValue);
-    server();
+    let userValue = userInput.value;
+    let messageValue = messageInput.value;
+
+    if (userValue !== '' && messageValue !== '') {
+
+        userInput.value = ''
+        messageInput.value = ''
+
+        postMessages(userValue, messageValue);
+        server();
+    } else {
+        userInput.style.border = `1px solid red`
+        messageInput.style.border = `1px solid red`
+
+        setTimeout(() => {
+            userInput.style.border = `1px solid #adadad`
+            messageInput.style.border = `1px solid #adadad`
+        }, 2000);
+    }
 })
+
+window.addEventListener(`keydown`, (k) => {
+    if (k.key === `Enter`) {
+
+        let userValue = userInput.value;
+        let messageValue = messageInput.value;
+
+        if (userValue !== '' && messageValue !== '') {
+
+            userInput.value = ''
+            messageInput.value = ''
+
+            postMessages(userValue, messageValue);
+            server();
+        } else {
+            userInput.style.border = `1px solid red`
+            messageInput.style.border = `1px solid red`
+
+            setTimeout(() => {
+                userInput.style.border = `1px solid #adadad`
+                messageInput.style.border = `1px solid #adadad`
+            }, 2000);
+        }
+    }
+});
