@@ -1,6 +1,6 @@
-async function server() {
+async function serverGET() {
     try {
-        const response = await fetch(`http://localhost:3000/messages`)
+        const response = await fetch(`https://serverchat-df6p.onrender.com/messages`)
         const message = await response.json()
         console.log(message);
 
@@ -21,7 +21,7 @@ async function server() {
     }
 }
 
-server()
+serverGET()
 
 function postMessages(user, text) {
 
@@ -50,7 +50,7 @@ sendBtn.addEventListener(`click`, async () => {
         messageInput.value = ''
 
         postMessages(userValue, messageValue);
-        server();
+        serverGET();
     } else {
         userInput.style.border = `1px solid red`
         messageInput.style.border = `1px solid red`
@@ -74,7 +74,7 @@ window.addEventListener(`keydown`, (k) => {
             messageInput.value = ''
 
             postMessages(userValue, messageValue);
-            server();
+            serverGET();
         } else {
             userInput.style.border = `1px solid red`
             messageInput.style.border = `1px solid red`
