@@ -11,49 +11,43 @@
 
 body {
     background-color: rgb(210, 207, 207);
+    overflow: hidden;
 }
 
 .chat {
-    width: 900px;
-    height: 510px;
-    background-color: white;
+    width: 1200px;
+    height: 100vh;
+    background-image: url(../images/1666723302_1-zefirka-club-p-standartnie-foni-telegramma-1.png);
+    background-repeat: no-repeat;
+    background-size: cover;
     left: 500px;
     top: 50px;
     overflow-y: scroll;
     transition: 300ms all ease;
+    padding: 50px 0;
 }
 
-
-
 .chats {
-    width: 300px;
-    height: 600px;
+    width: 400px;
+    height: 100vh;
     left: 10px;
     background-color: white;
-    border-radius: 12px;
+    border-right: 1px solid #adadad;
 }
 
 .box {
     display: flex;
     align-items: center;
-    gap: 50px;
-    justify-content: center;
-    padding-top: 50px;
-
-}
-
-#userInput {
-    width: 100px;
-    border-radius: 12px;
-    border: 1px solid #adadad;
-    padding: 5px;
+    width: 100%;
 }
 
 #messageInput {
     width: 400px;
     border-radius: 12px;
-    border: 1px solid #adadad;
+    border: none;
     padding: 5px;
+    outline: none;
+    font-size: 18px;
 }
 
 .sendBtn {
@@ -65,6 +59,13 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    opacity: 0;
+    transition: 300ms all ease;
+}
+
+.sendBtn.active {
+    transition: 300ms all ease;
+    opacity: 1;
 }
 
 .sendBtn img {
@@ -77,9 +78,11 @@ body {
     gap: 5px;
     padding: 10px;
     border-top: 1px solid #adadad;
-    width: 900px;
+    width: 1200px;
     background-color: white;
     border-radius: 0 0 12px 12px;
+    position: fixed;
+    top: 680px;
 }
 
 .chatName {
@@ -89,8 +92,10 @@ body {
     font-weight: 600;
     color: #adadad;
     background-color: white;
-    width: 900px;
+    width: 1200px;
     border-radius: 12px 12px 0 0;
+    position: fixed;
+    top: 0;
 }
 
 .message {

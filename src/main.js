@@ -1,5 +1,9 @@
-function telegramAnim() {
+let currentUser = JSON.parse(localStorage.getItem(`currentUser`))
+console.log(`CurrentUser`, currentUser);
 
+
+
+function telegramAnim() {
     let animBox = document.querySelector(`.logo-anim-box`)
     animBox.innerHTML = `
     <div class="logo-circle"></div>
@@ -13,9 +17,10 @@ function telegramAnim() {
             animBox.remove()
         }, 300);
 
-    }, 1000);
-
+    }, 1200);
 }
+
+
 
 telegramAnim()
 
@@ -37,14 +42,22 @@ async function serverGET() {
 
             msgBox.append(p)
         });
+
+        setTimeout(() => {
+            msgBox.scrollTop = msgBox.scrollHeight;
+        }, 0);
+
+
     }
 
     catch (err) {
         console.log(err);
     }
+
 }
 
 serverGET()
+
 
 function postMessages(user, text) {
 
@@ -57,53 +70,60 @@ function postMessages(user, text) {
         .then(console.log);
 }
 
-let userInput = document.getElementById(`userInput`)
 let messageInput = document.getElementById(`messageInput`)
 let sendBtn = document.querySelector(`.sendBtn`)
 
 sendBtn.addEventListener(`click`, async () => {
 
 
-    let userValue = userInput.value;
     let messageValue = messageInput.value;
 
-    if (userValue !== '' && messageValue !== '') {
+    if (messageValue !== '') {
 
-        userInput.value = ''
         messageInput.value = ''
 
-        postMessages(userValue, messageValue);
-        serverGET();
+        postMessages(currentUser.login, messageValue);
+        setTimeout(() => {
+            serverGET();
+
+        }, 1200);
     } else {
-        userInput.style.border = `1px solid red`
         messageInput.style.border = `1px solid red`
 
         setTimeout(() => {
-            userInput.style.border = `1px solid #adadad`
             messageInput.style.border = `1px solid #adadad`
         }, 2000);
     }
 })
 
-window.addEventListener(`keydown`, (k) => {
+messageInput.addEventListener(`input`, () => {
+    if (messageInput.value !== '') {
+        sendBtn.classList.add(`active`)
+    } else {
+        sendBtn.classList.remove(`active`)
+    }
+})
+
+window.addEventListener(`keydown`, async (k) => {
     if (k.key === `Enter`) {
 
-        let userValue = userInput.value;
         let messageValue = messageInput.value;
 
-        if (userValue !== '' && messageValue !== '') {
+        if (messageValue !== '') {
 
-            userInput.value = ''
             messageInput.value = ''
 
-            postMessages(userValue, messageValue);
-            serverGET();
+            postMessages(currentUser.login, messageValue);
+            setTimeout(() => {
+                serverGET();
+
+            }, 1200);
+
+
         } else {
-            userInput.style.border = `1px solid red`
             messageInput.style.border = `1px solid red`
 
             setTimeout(() => {
-                userInput.style.border = `1px solid #adadad`
                 messageInput.style.border = `1px solid #adadad`
             }, 2000);
         }

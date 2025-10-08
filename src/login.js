@@ -23,7 +23,22 @@ async function loginFunction() {
                 if (passwordValue === findUser.password) {
                     console.log(`Успешный вход`);
 
-                    window.location.href = `../chat.html`
+                    localStorage.setItem(`currentUser`, JSON.stringify(findUser))
+                    let user = JSON.parse(localStorage.getItem(`currentUser`))
+                    console.log(user);
+
+
+                    passwordInput.value = ''
+                    email_numberInput.value = ''
+                    loginBtn.innerHTML = `<div class="loader"></div>`
+                    loginBtn.style.background = `#0088cc90`
+
+                    setTimeout(() => {
+                        window.location.href = `../chat.html`
+                        loginBtn.innerHTML = `Login`
+                        loginBtn.style.background = `#0088cc`
+
+                    }, 2500);
 
                 } else {
                     console.log(`Неправильный пароль`);
@@ -63,8 +78,20 @@ async function loginFunction() {
     catch (err) {
         console.log(err);
     }
-
-
 }
+
+let passwordInput = document.querySelector(`.passwordInput`)
+let hidePassword = document.querySelector(`.password-hide-btn`)
+
+hidePassword.addEventListener(`click`, () => {
+
+    if (passwordInput.getAttribute(`type`) === 'text') {
+        passwordInput.setAttribute(`type`, `password`)
+        hidePassword.src = `../icons/eye-svgrepo-com.svg`
+    } else if (passwordInput.getAttribute(`type`) === `password`) {
+        passwordInput.setAttribute(`type`, `text`)
+        hidePassword.src = `../icons/eye-slash-svgrepo-com.svg`
+    }
+})
 
 loginFunction()
