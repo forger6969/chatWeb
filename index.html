@@ -4,33 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./style.css">
-    <title>Promise</title>
+    <link rel="stylesheet" href="./style/login.css">
+    <title>Telegram - Login</title>
 </head>
 
 <body>
 
-    <div class="box">
+    <div class="login-box">
+        <img class="login-animation" src="./images/tenyearsoftelegram_agad3jiaamtsyuo.gif" alt="">
 
-        <div class="chats">
+        <p class="login-item">Sign in Telegram</p>
+        <p class="login-item-2">Please enter your number and email</p>
 
-        </div>
+        <input class="emailInput" placeholder="Enter your email and number" type="text">
+        <input class="passwordInput" placeholder="Enter your password" type="text">
 
-        <div class="chat">
-
-            <p class="chatName">Chat</p>
-
-            <div class="messages-box"></div>
-
-            <div class="getMessageBox">
-                <input placeholder="username" id="userInput" type="text">
-                <input placeholder="message" id="messageInput" type="text">
-                <button class="sendBtn"><img src="./icons/up-arrow-svgrepo-com.svg" alt=""></button>
-            </div>
-        </div>
+        <button class="loginBtn">Login</button>
     </div>
 
-    <script src="./main.js"></script>
+    <script src="./src/login.js"></script>
 </body>
 
 </html>

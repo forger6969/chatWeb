@@ -15,13 +15,11 @@ body {
 
 .chat {
     width: 900px;
-    height: 600px;
-    border-radius: 12px;
+    height: 510px;
     background-color: white;
     left: 500px;
     top: 50px;
     overflow-y: scroll;
-    padding: 50px 10px;
     transition: 300ms all ease;
 }
 
@@ -41,6 +39,7 @@ body {
     gap: 50px;
     justify-content: center;
     padding-top: 50px;
+
 }
 
 #userInput {
@@ -76,12 +75,9 @@ body {
     display: flex;
     align-items: center;
     gap: 5px;
-    top: 602px;
-    right: 142px;
     padding: 10px;
     border-top: 1px solid #adadad;
     width: 900px;
-    position: fixed;
     background-color: white;
     border-radius: 0 0 12px 12px;
 }
@@ -93,11 +89,8 @@ body {
     font-weight: 600;
     color: #adadad;
     background-color: white;
-    position: fixed;
     width: 900px;
     border-radius: 12px 12px 0 0;
-    top: 50px;
-    right: 143px;
 }
 
 .message {
@@ -121,4 +114,55 @@ body {
     flex-direction: column;
     padding: 10px;
     gap: 20px;
+}
+
+.logo-anim-box {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    z-index: 999;
+    position: fixed;
+    top: 0;
+}
+
+.logo-circle {
+    background-color: #0088cc;
+    width: 200px;
+    height: 200px;
+    border-radius: 100%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 250px auto;
+    transition: 300ms all ease;
+}
+
+.logo-circle.anim {
+    transition: 300ms all ease;
+    opacity: 0;
+}
+
+.logo-plane {
+    position: absolute;
+    top: 255px;
+    left: 670px;
+    width: 200px;
+    animation-name: plane;
+    animation-duration: 0.5s;
+    animation-iteration-count: 1;
+}
+
+@keyframes plane {
+    from {
+        left: 580px;
+        top: 350px;
+    }
+
+    to {
+        top: 255px;
+        left: 670px;
+    }
 }

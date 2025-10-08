@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    text-decoration: none;
+    box-sizing: border-box;
+    font-family: "inter";
+}
+
+body {
+    background-image: url(../images/1666723302_1-zefirka-club-p-standartnie-foni-telegramma-1.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+}
+
+.login-box {
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+    border: 1px solid #adadad;
+    border-radius: 12px;
+    padding: 10px;
+    align-items: center;
+    margin-top: 100px;
+    background-color: white;
+}
+
+.login-animation {
+    width: 200px;
+    margin-right: 30px;
+}
+
+.login-item {
+    font-weight: 600;
+    font-size: 22px;
+    color: #252525;
+    padding-top: 10px;
+}
+
+.login-item-2 {
+    font-weight: 500;
+    font-size: 15px;
+    color: #adadad;
+    padding-top: 10px;
+}
+
+.emailInput {
+    width: 250px;
+    height: 36px;
+    border-radius: 6px;
+    border: 1px solid #adadad;
+    padding-left: 10px;
+    font-weight: 500;
+    font-size: 15px;
+    margin-top: 14px;
+    color: #252525;
+    outline: none;
+}
+
+.passwordInput {
+    width: 250px;
+    height: 36px;
+    border-radius: 6px;
+    border: 1px solid #adadad;
+    padding-left: 10px;
+    font-weight: 500;
+    font-size: 15px;
+    margin-top: 14px;
+    color: #252525;
+    outline: none;
+}
+
+.passwordInput:focus,
+.emailInput:focus {
+    border: 1px solid #0088cc;
+    box-shadow: 0 0 2px rgba(0, 136, 204, 0.5)
+}
+
+.passwordInput.error,
+.emailInput.error {
+    transition: 300ms all ease;
+    border: 1px solid red;
+}
+
+.loginBtn {
+    background-color: #0088cc;
+    width: 200px;
+    border-radius: 6px;
+    color: white;
+    font-weight: 500;
+    font-size: 17px;
+    border: none;
+    height: 36px;
+    margin-top: 18px;
+    transition: 300ms all ease;
+}
+
+.loginBtn:hover {
+    background-color: #0088cc90;
+    transition: 300ms all ease;
+}

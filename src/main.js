@@ -1,6 +1,29 @@
+function telegramAnim() {
+
+    let animBox = document.querySelector(`.logo-anim-box`)
+    animBox.innerHTML = `
+    <div class="logo-circle"></div>
+    <img class="logo-plane" src="./icons/Telegram_2019_Logo.svg-Photoroom.png" alt="">
+    `
+    let circle = animBox.querySelector(`.logo-circle`)
+
+    setTimeout(() => {
+        circle.classList.add(`anim`)
+        setTimeout(() => {
+            animBox.remove()
+        }, 300);
+
+    }, 1000);
+
+}
+
+telegramAnim()
+
+const API = 'https://serverchat-df6p.onrender.com/messages'
+
 async function serverGET() {
     try {
-        const response = await fetch(`https://serverchat-df6p.onrender.com/messages`)
+        const response = await fetch(API)
         const message = await response.json()
         console.log(message);
 
@@ -25,7 +48,7 @@ serverGET()
 
 function postMessages(user, text) {
 
-    fetch("https://serverchat-df6p.onrender.com/messages", {
+    fetch(API, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ user: user, text: text })
