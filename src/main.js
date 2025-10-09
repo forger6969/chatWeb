@@ -116,9 +116,7 @@ window.addEventListener(`keydown`, async (k) => {
             postMessages(currentUser.login, messageValue);
             setTimeout(() => {
                 serverGET();
-
-            }, 1200);
-
+            }, 2000);
 
         } else {
             messageInput.style.border = `1px solid red`

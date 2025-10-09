@@ -17,9 +17,7 @@ async function loginFunction() {
             let findUser = users.find(user => email_numberValue === user.gmail || email_numberValue === user.number)
             console.log(findUser);
 
-
             if (findUser) {
-
                 if (passwordValue === findUser.password) {
                     console.log(`Успешный вход`);
 
@@ -39,7 +37,6 @@ async function loginFunction() {
                         loginBtn.style.background = `#0088cc`
 
                     }, 2500);
-
                 } else {
                     console.log(`Неправильный пароль`);
 
@@ -49,9 +46,7 @@ async function loginFunction() {
                         passwordInput.classList.remove(`error`)
                     }, 2500);
                 }
-
             } else if (email_numberValue === '' || passwordValue === '') {
-
                 console.log(`Заполните все`);
 
                 passwordInput.classList.add(`error`)
@@ -61,7 +56,6 @@ async function loginFunction() {
                     passwordInput.classList.remove(`error`)
                     email_numberInput.classList.remove(`error`)
                 }, 2500);
-
             } else {
                 console.log(`Пользователь не найден`);
 
@@ -71,7 +65,6 @@ async function loginFunction() {
                     email_numberInput.classList.remove(`error`)
                 }, 2500);
             }
-
         })
     }
 

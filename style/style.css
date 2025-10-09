@@ -47,7 +47,7 @@ body {
     border: none;
     padding: 5px;
     outline: none;
-    font-size: 18px;
+    font-size: 21px;
 }
 
 .sendBtn {
@@ -82,7 +82,7 @@ body {
     background-color: white;
     border-radius: 0 0 12px 12px;
     position: fixed;
-    top: 680px;
+    top: 675px;
 }
 
 .chatName {
