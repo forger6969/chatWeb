@@ -26,6 +26,7 @@ async function loginFunction() {
                     console.log(user);
 
 
+                    
                     passwordInput.value = ''
                     email_numberInput.value = ''
                     loginBtn.innerHTML = `<div class="loader"></div>`
